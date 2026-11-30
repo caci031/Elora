@@ -1,0 +1,6 @@
+{
+  "name": "ELORA Haute Joaillerie",
+  "description": "Maison internacional de joieria d'alta gamma. Peces atemporals fetes per brillar, artesania en or de 18k, diamants i pedres precioses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
