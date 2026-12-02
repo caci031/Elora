@@ -2,6 +2,12 @@ import React from 'react';
 import { ArrowUpRight, ShoppingBag } from 'lucide-react';
 import { Language } from '../types';
 import { products } from '../data/products';
+import {
+  ringToiEtMoiImg,
+  necklaceEmeraldImg,
+  earringsHoopsGoldImg,
+  braceletTennisImg,
+} from '../assets/images';
 
 interface CollectionsProps {
   currentLang: Language;
@@ -22,7 +28,7 @@ export const Collections: React.FC<CollectionsProps> = ({
       id: 'rings' as const,
       name: 'Anells',
       subtitle: 'Toi et Moi oberts, onades líquides, anells amb cadena i aliances amb pavé',
-      image: '/src/assets/images/elora_ring_toi_et_moi_1794253129748.jpg',
+      image: ringToiEtMoiImg,
       count: `${ringsCount} peces exclusives en línia`,
       metal: 'Or Groc & Blanc 18k · Diamants i Gemmes',
       priceFrom: 'Des de €360,00',
@@ -31,7 +37,7 @@ export const Collections: React.FC<CollectionsProps> = ({
       id: 'necklaces' as const,
       name: 'Colliers & Collars',
       subtitle: 'Colliers de maragda octogonal, pendants solitaris flotants i torques',
-      image: '/src/assets/images/elora_necklace_emerald_1793816183304.jpg',
+      image: necklaceEmeraldImg,
       count: `${necklacesCount} peces exclusives en línia`,
       metal: 'Or 18k · Maragda & Perles del Sud',
       priceFrom: 'Des de €450,00',
@@ -40,7 +46,7 @@ export const Collections: React.FC<CollectionsProps> = ({
       id: 'earrings' as const,
       name: 'Arracades',
       subtitle: 'Huggies amb pavé de diamants, cèrcols gruixuts i perles Akoya penjants',
-      image: '/src/assets/images/elora_earrings_hoops_gold_1793816185116.jpg',
+      image: earringsHoopsGoldImg,
       count: `${earringsCount} peces exclusives en línia`,
       metal: 'Or Groc 18k · Perles Akoya & Pavé de Brillants',
       priceFrom: 'Des de €340,00',
@@ -49,7 +55,7 @@ export const Collections: React.FC<CollectionsProps> = ({
       id: 'bracelets' as const,
       name: 'Polseres',
       subtitle: 'Polseres tennis de brillants, bangles rígids amb pavé i baula italiana',
-      image: '/src/assets/images/elora_bracelet_tennis_1793816185509.jpg',
+      image: braceletTennisImg,
       count: `${braceletsCount} peces exclusives en línia`,
       metal: 'Or Blanc & Groc 18k · Rivière de Brillants',
       priceFrom: 'Des de €820,00',

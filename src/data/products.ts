@@ -1,4 +1,22 @@
 import { Product } from '../types';
+import {
+  braceletCuffImg,
+  braceletTennisImg,
+  earringsHoopsGoldImg,
+  earringsPearlImg,
+  heroJewelryImg,
+  necklaceDiamondImg,
+  necklaceEmeraldImg,
+  necklacePearlChokerImg,
+  ringCocktailOliveImg,
+  ringEternityBandImg,
+  ringMoltenWaveImg,
+  ringSafetyPinImg,
+  ringSapphireImg,
+  ringSolitaireImg,
+  ringSolitaireChainImg,
+  ringToiEtMoiImg,
+} from '../assets/images';
 
 export const products: Product[] = [
   // ================= ANELLS (RINGS) — ALTA RESOLUCIÓ & ESTIL TRAVERTÍ =================
@@ -17,7 +35,7 @@ export const products: Product[] = [
     },
     price: 480.00,
     originalPrice: 650.00,
-    image: '/src/assets/images/elora_ring_toi_et_moi_1794253129748.jpg',
+    image: ringToiEtMoiImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) Massís · Diamants Talla Esmeralda & Talla Pera',
       en: '18k Solid Gold · Emerald & Pear Cut Natural Diamonds',
@@ -53,7 +71,7 @@ export const products: Product[] = [
     },
     price: 360.00,
     originalPrice: 490.00,
-    image: '/src/assets/images/elora_ring_molten_wave_1794253130672.jpg',
+    image: ringMoltenWaveImg,
     materials: {
       ca: 'Or Groc Massís 18k (750/1000) · Textura d’Or Fos Líquid Polit a Mirall',
       en: 'Solid 18k Yellow Gold · Liquid Molten Gold Texture Mirror Polished',
@@ -89,7 +107,7 @@ export const products: Product[] = [
     },
     price: 420.00,
     originalPrice: 580.00,
-    image: '/src/assets/images/elora_ring_solitaire_chain_1794253131093.jpg',
+    image: ringSolitaireChainImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Corona Pavé Superior, Cadena Drapada i Brillant',
       en: '18k Gold · Pavé Top Rim with Draped Chain & Solitaire Drop',
@@ -125,7 +143,7 @@ export const products: Product[] = [
     },
     price: 450.00,
     originalPrice: 620.00,
-    image: '/src/assets/images/elora_ring_cocktail_olive_1794253131937.jpg',
+    image: ringCocktailOliveImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Tres Gemmes Naturals Talla Oval en Tons Verd Oliva',
       en: '18k Yellow Gold · Three Natural Oval Peridot & Tourmaline Gems (2.2ct)',
@@ -161,7 +179,7 @@ export const products: Product[] = [
     },
     price: 380.00,
     originalPrice: 520.00,
-    image: '/src/assets/images/elora_ring_safety_pin_1794253132286.jpg',
+    image: ringSafetyPinImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Silueta d’Imperdible amb Micro-Pavé de Brillants',
       en: '18k Gold · Pavé Diamond Safety Pin Motif Ring',
@@ -197,7 +215,7 @@ export const products: Product[] = [
     },
     price: 890.00,
     originalPrice: 1250.00,
-    image: '/src/assets/images/elora_ring_solitaire_1793815232393.jpg',
+    image: ringSolitaireImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) Massís · Diamant Solitari Talla Brillant Clàssic 1.0ct',
       en: 'Solid 18k Gold · 1.0ct Brilliant Cut Solitaire Diamond',
@@ -233,7 +251,7 @@ export const products: Product[] = [
     },
     price: 750.00,
     originalPrice: 980.00,
-    image: '/src/assets/images/elora_ring_sapphire_1793816181505.jpg',
+    image: ringSapphireImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Safir Blau Ceilan 1.4ct & Orla de 18 Diamants',
       en: '18k Gold · Oval Royal Ceylon Sapphire 1.4ct & 18 Diamond Halo',
@@ -269,7 +287,7 @@ export const products: Product[] = [
     },
     price: 620.00,
     originalPrice: 850.00,
-    image: '/src/assets/images/elora_ring_eternity_band_1793816182123.jpg',
+    image: ringEternityBandImg,
     materials: {
       ca: 'Or Rosa 18k (750/1000) · Diamants Baguette en Canal Continu (1.2ct)',
       en: '18k Rose Gold · Continuous Channel-Set Baguette Diamonds (1.2ct)',
@@ -307,7 +325,7 @@ export const products: Product[] = [
     },
     price: 680.00,
     originalPrice: 920.00,
-    image: '/src/assets/images/elora_necklace_emerald_1793816183304.jpg',
+    image: necklaceEmeraldImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Maragda Colombiana Octogonal 1.2ct & Orla Pavé',
       en: '18k Solid Gold · 1.2ct Octagonal Colombian Emerald & Pavé Halo',
@@ -343,7 +361,7 @@ export const products: Product[] = [
     },
     price: 450.00,
     originalPrice: 590.00,
-    image: '/src/assets/images/elora_necklace_diamond_1793815233826.jpg',
+    image: necklaceDiamondImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Diamant Solitari Flotant amb Bisell Suau',
       en: '18k Yellow Gold · Smooth Bezel Floating Brilliant Diamond',
@@ -379,7 +397,7 @@ export const products: Product[] = [
     },
     price: 790.00,
     originalPrice: 1100.00,
-    image: '/src/assets/images/elora_necklace_pearl_choker_1793816185137.jpg',
+    image: necklacePearlChokerImg,
     materials: {
       ca: 'Or Groc Massís 18k (750/1000) · Tres Perles Naturals Seleccionades (10mm)',
       en: 'Solid 18k Gold · Three Natural South Sea Cultured Pearls (10mm)',
@@ -415,7 +433,7 @@ export const products: Product[] = [
     },
     price: 1450.00,
     originalPrice: 1980.00,
-    image: '/src/assets/images/elora_hero_jewelry_1793815232226.jpg',
+    image: heroJewelryImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Cascades de Diamants Talla Pera i Brillants (2.4ct)',
       en: '18k Gold · Cascading Pear Cut & Brilliant Diamonds (2.4ct)',
@@ -453,7 +471,7 @@ export const products: Product[] = [
     },
     price: 340.00,
     originalPrice: 460.00,
-    image: '/src/assets/images/elora_earrings_hoops_gold_1793816185116.jpg',
+    image: earringsHoopsGoldImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Doble Filera de Micro-Pavé Exterior de Brillants',
       en: '18k Gold · Double Row Outer Pavé Diamonds',
@@ -489,7 +507,7 @@ export const products: Product[] = [
     },
     price: 420.00,
     originalPrice: 580.00,
-    image: '/src/assets/images/elora_earrings_pearl_1793815233881.jpg',
+    image: earringsPearlImg,
     materials: {
       ca: 'Or Groc 18k (750/1000) · Perles Akoya 9mm i Huggies amb Pavé de Brillants',
       en: '18k Gold · 9mm Akoya Natural Pearls & Pavé Huggie Clasp',
@@ -527,7 +545,7 @@ export const products: Product[] = [
     },
     price: 980.00,
     originalPrice: 1350.00,
-    image: '/src/assets/images/elora_bracelet_tennis_1793816185509.jpg',
+    image: braceletTennisImg,
     materials: {
       ca: 'Or Blanc 18k (750/1000) · Filera Contínua Rivière de Brillants Talla Rodona',
       en: '18k White Gold · Continuous Round Brilliant Tennis Line',
@@ -563,7 +581,7 @@ export const products: Product[] = [
     },
     price: 820.00,
     originalPrice: 1150.00,
-    image: '/src/assets/images/elora_bracelet_cuff_1793815235250.jpg',
+    image: braceletCuffImg,
     materials: {
       ca: 'Or Groc Massís 18k (750/1000) · Canal Graduat de Micro-Pavé de Brillants',
       en: 'Solid 18k Gold Bangle · Graduated Pavé Diamond Channel',

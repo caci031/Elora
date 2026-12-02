@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Gem, ShoppingBag, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
+import { heroJewelryImg } from '../assets/images';
 
 interface HeroProps {
   currentLang: Language;
@@ -124,7 +125,7 @@ export const Hero: React.FC<HeroProps> = ({
               
               <div className="relative overflow-hidden bg-[#EDE7DD] shadow-[0_20px_50px_rgba(26,24,22,0.12)] border border-[#E0D7C9]">
                 <img
-                  src="/src/assets/images/elora_hero_jewelry_1793815232226.jpg"
+                  src={heroJewelryImg}
                   alt="Campanya Editorial ELORA Alta Joieria"
                   className="w-full h-[400px] sm:h-[560px] lg:h-[620px] object-cover object-center transform hover:scale-105 transition-transform duration-1000 ease-out"
                   referrerPolicy="no-referrer"

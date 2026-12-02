@@ -1,4 +1,10 @@
 import { BlogPost } from '../types';
+import {
+  blog18kGoldImg,
+  blogDiamondsLoupeImg,
+  blogJewelryCareImg,
+  blogRingStackingImg,
+} from '../assets/images';
 
 export const blogPosts: BlogPost[] = [
   {
@@ -25,7 +31,7 @@ export const blogPosts: BlogPost[] = [
       en: 'Discover what the 750 hallmark means, the difference between solid 18k gold and plated pieces, and why precision alloying creates heirloom durability.',
       es: 'Descubre qué significa el contraste 750, la diferencia real entre oro macizo de 18k y baños convencionales, y por qué garantiza joyas eternas.',
     },
-    image: '/src/assets/images/elora_blog_18k_gold_1794858155027.jpg',
+    image: blog18kGoldImg,
     imageAlt: {
       ca: 'Lingots d’or fi 750, anell d’or de 18 quirats i cadena fina sobre pedra travertina al taller ELORA',
       en: '750 fine gold ingots, 18k gold ring and fine chain on travertine stone in the ELORA workshop',
@@ -150,7 +156,7 @@ export const blogPosts: BlogPost[] = [
       en: 'Before choosing a solitaire ring or diamond pendant, learn why cut precision accounts for 70% of a stone’s fire and what GIA/HRD grading ensures.',
       es: 'Antes de elegir un solitario o un collar de diamantes, descubre por qué la talla determina el 70 % del destello y qué certificados exige ELORA.',
     },
-    image: '/src/assets/images/elora_blog_diamonds_loupe_1794858154675.jpg',
+    image: blogDiamondsLoupeImg,
     imageAlt: {
       ca: 'Diamants talla brillant i talla esmeralda sobre lli ivori amb lupa gemmològica de llautó 10x',
       en: 'Round brilliant and emerald-cut loose diamonds on ivory linen beside a 10x brass gemologist loupe',
@@ -273,7 +279,7 @@ export const blogPosts: BlogPost[] = [
       en: 'Daily lotions and fragrance gently veil diamond brilliance. Learn the safe warm-water ritual for 18k gold and why pearls require specialized care.',
       es: 'Las cremas y perfumes apagan los diamantes. Aprende el método seguro de agua tibia y seda para limpiar oro 18k sin dañar perlas ni esmeraldas.',
     },
-    image: '/src/assets/images/elora_blog_jewelry_care_1794858154888.jpg',
+    image: blogJewelryCareImg,
     imageAlt: {
       ca: 'Anell d’or i arracades de perla sobre seda xampany al costat d’un raspall suau de fusta sobre safata de travertí',
       en: '18k gold diamond ring and pearl earrings resting on champagne silk beside a soft wooden brush',
@@ -392,7 +398,7 @@ export const blogPosts: BlogPost[] = [
       en: 'Learn how to balance bold sculptural Molten or Toi et Moi rings with slender eternity bands and layer 18k gold necklaces with natural poise.',
       es: 'Descubre cómo combinar un anillo escultural Molten o Toi et Moi con alianzas finas y cómo superponer collares de oro 18k con naturalidad.',
     },
-    image: '/src/assets/images/elora_blog_ring_stacking_1794858155380.jpg',
+    image: blogRingStackingImg,
     imageAlt: {
       ca: 'Anells d’or groc 18k i colliers fins superposats sobre blocs de marbre travertí i lli beix',
       en: 'Curated 18k yellow gold rings and layered fine chains arranged on cream travertine marble blocks',

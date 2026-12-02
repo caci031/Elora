@@ -2,6 +2,7 @@ import React from 'react';
 import { Award, Feather, Compass, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
+import { atelierCraftImg } from '../assets/images';
 
 interface OurStoryProps {
   currentLang: Language;
@@ -23,7 +24,7 @@ export const OurStory: React.FC<OurStoryProps> = ({ currentLang }) => {
               
               <div className="relative overflow-hidden bg-[#E2D9CC] border border-[#D9D0C3] shadow-[0_20px_45px_rgba(26,24,22,0.08)]">
                 <img
-                  src="/src/assets/images/elora_atelier_craft_1793815235532.jpg"
+                  src={atelierCraftImg}
                   alt="Mestre Orfebre a l'Atelier ELORA"
                   className="w-full h-[380px] sm:h-[520px] lg:h-[560px] object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"
