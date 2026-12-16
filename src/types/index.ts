@@ -2,7 +2,17 @@ export type Language = 'ca' | 'en' | 'es';
 
 export type Category = 'all' | 'rings' | 'necklaces' | 'earrings' | 'bracelets';
 
-export type PageTab = 'home' | 'catalog' | 'about' | 'tracking' | 'blog' | 'contact';
+export type PageTab =
+  | 'home'
+  | 'catalog'
+  | 'about'
+  | 'tracking'
+  | 'blog'
+  | 'contact'
+  | 'shipping'
+  | 'returns'
+  | 'terms'
+  | 'privacy';
 
 export interface ShipmentRecord {
   tracking_code: string;

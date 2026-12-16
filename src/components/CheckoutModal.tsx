@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, CheckCircle, CreditCard, Lock, ArrowRight, Printer, Truck } from 'lucide-react';
-import { CartItem, Language } from '../types';
+import { CartItem, Language, PageTab } from '../types';
 import { translations } from '../data/translations';
 import { createShipment } from '../services/sheetdb';
 import { submitToFormspree } from '../services/formspree';
@@ -14,6 +14,7 @@ interface CheckoutModalProps {
   currentLang: Language;
   onClearCart: () => void;
   onTrackOrder?: (trackingCode: string) => void;
+  onNavigatePolicy?: (tab: PageTab) => void;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -25,6 +26,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   currentLang,
   onClearCart,
   onTrackOrder,
+  onNavigatePolicy,
 }) => {
   if (!isOpen) return null;
 
@@ -264,6 +266,43 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 />
               </div>
 
+              {/* EU / Non-EU Shipping & Customs Note */}
+              <div className="p-3 bg-[#F5EFE6] border border-[#E5DDD0] text-[11px] text-[#5C554B] leading-relaxed space-y-1">
+                <p>
+                  {currentLang === 'es'
+                    ? 'Envío asegurado 24–48 h gratuito dentro de la UE. Fuera de la UE, los plazos y posibles aranceles o impuestos locales dependen del país de destino.'
+                    : currentLang === 'en'
+                    ? 'Complimentary 24–48h insured delivery within the EU. Outside the EU, transit times and potential customs duties or local taxes depend on the destination country.'
+                    : 'Enviament assegurat 24–48 h gratuït dins la UE. Fora de la UE, els terminis i possibles aranzels o impostos locals depenen del país de destinació.'}
+                </p>
+                {onNavigatePolicy && (
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 pt-0.5 text-[#8C7355]">
+                    <button
+                      type="button"
+                      onClick={() => onNavigatePolicy('shipping')}
+                      className="underline hover:text-[#1A1816] cursor-pointer"
+                    >
+                      {currentLang === 'es'
+                        ? 'Envíos y Aduanas'
+                        : currentLang === 'en'
+                        ? 'Shipping & Customs'
+                        : 'Enviaments i Duanes'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigatePolicy('returns')}
+                      className="underline hover:text-[#1A1816] cursor-pointer"
+                    >
+                      {currentLang === 'es'
+                        ? 'Devoluciones (30 días)'
+                        : currentLang === 'en'
+                        ? '30-Day Returns'
+                        : 'Devolucions (30 dies)'}
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div className="pt-4 flex justify-between items-center border-t border-[#E8E2D9]">
                 <button
                   type="button"
@@ -406,6 +445,40 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <span className="text-[11px] text-[#736B61] block">
                   ✓ Lliurament blindat assegurat amb seguiment privat per correu i SMS
                 </span>
+                {onNavigatePolicy && (
+                  <div className="pt-1.5 border-t border-[#E5DDD0] text-[10px] text-[#736B61] flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span>
+                      {currentLang === 'es'
+                        ? 'Consulta antes de confirmar:'
+                        : currentLang === 'en'
+                        ? 'Review prior to confirmation:'
+                        : 'Consulta abans de confirmar:'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onNavigatePolicy('terms')}
+                      className="underline text-[#8C7355] hover:text-[#1A1816] cursor-pointer"
+                    >
+                      {currentLang === 'es'
+                        ? 'Condiciones de Venta Online'
+                        : currentLang === 'en'
+                        ? 'Online Terms of Sale'
+                        : 'Condicions de Venda Online'}
+                    </button>
+                    <span>·</span>
+                    <button
+                      type="button"
+                      onClick={() => onNavigatePolicy('privacy')}
+                      className="underline text-[#8C7355] hover:text-[#1A1816] cursor-pointer"
+                    >
+                      {currentLang === 'es'
+                        ? 'Privacidad & Cookies'
+                        : currentLang === 'en'
+                        ? 'Privacy & Cookies'
+                        : 'Privacitat & Cookies'}
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className="pt-2 flex justify-between items-center">

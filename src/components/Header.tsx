@@ -336,6 +336,83 @@ export const Header: React.FC<HeaderProps> = ({
                 {t.nav.international}
               </a>
 
+              {/* Mobile Client Care & Legal Quick Links */}
+              <div className="pt-3 pb-1 border-b border-[#F0EAE1] space-y-1">
+                <span className="text-[10px] tracking-[0.2em] text-[#8C8276] uppercase px-2 block">
+                  {currentLang === 'es'
+                    ? 'Envíos, Devoluciones & Legal'
+                    : currentLang === 'en'
+                    ? 'Shipping, Returns & Legal'
+                    : 'Enviaments, Devolucions & Legal'}
+                </span>
+                <div className="grid grid-cols-2 gap-1 text-[11px] tracking-wider">
+                  <a
+                    href="#enviaments"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectTab('shipping');
+                    }}
+                    className={`py-2 px-2 transition-colors ${
+                      activeTab === 'shipping' ? 'text-[#A8834F] font-semibold' : 'text-[#5C554B] hover:text-[#A8834F]'
+                    }`}
+                  >
+                    {currentLang === 'es'
+                      ? 'Envíos Internacionales'
+                      : currentLang === 'en'
+                      ? 'Intl Shipping'
+                      : 'Enviaments'}
+                  </a>
+                  <a
+                    href="#devolucions"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectTab('returns');
+                    }}
+                    className={`py-2 px-2 transition-colors ${
+                      activeTab === 'returns' ? 'text-[#A8834F] font-semibold' : 'text-[#5C554B] hover:text-[#A8834F]'
+                    }`}
+                  >
+                    {currentLang === 'es'
+                      ? 'Devoluciones'
+                      : currentLang === 'en'
+                      ? 'Returns (30d)'
+                      : 'Devolucions'}
+                  </a>
+                  <a
+                    href="#condicions-venda"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectTab('terms');
+                    }}
+                    className={`py-2 px-2 transition-colors ${
+                      activeTab === 'terms' ? 'text-[#A8834F] font-semibold' : 'text-[#5C554B] hover:text-[#A8834F]'
+                    }`}
+                  >
+                    {currentLang === 'es'
+                      ? 'Condiciones Venta'
+                      : currentLang === 'en'
+                      ? 'Terms of Sale'
+                      : 'Condicions Venda'}
+                  </a>
+                  <a
+                    href="#privacitat-cookies"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectTab('privacy');
+                    }}
+                    className={`py-2 px-2 transition-colors ${
+                      activeTab === 'privacy' ? 'text-[#A8834F] font-semibold' : 'text-[#5C554B] hover:text-[#A8834F]'
+                    }`}
+                  >
+                    {currentLang === 'es'
+                      ? 'Privacidad'
+                      : currentLang === 'en'
+                      ? 'Privacy & Cookies'
+                      : 'Privacitat'}
+                  </a>
+                </div>
+              </div>
+
               {/* Mobile Language Selector */}
               <div className="pt-3 flex items-center gap-3">
                 <span className="text-xs text-[#8C8276] uppercase tracking-wider">Idioma:</span>

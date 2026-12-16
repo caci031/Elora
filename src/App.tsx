@@ -28,6 +28,8 @@ import { BlogArticleModal } from './components/BlogArticleModal';
 import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
+import { ShippingPolicyPage, ReturnsPolicyPage } from './components/CustomerCarePages';
+import { TermsSalePage, PrivacyCookiesPage } from './components/LegalPages';
 import { Footer } from './components/Footer';
 
 import { products } from './data/products';
@@ -49,6 +51,18 @@ const HASH_TO_TAB: Record<string, { tab: PageTab; sub?: 'story' | 'international
   '#blog': { tab: 'blog' },
   '#contacte': { tab: 'contact' },
   '#contact': { tab: 'contact' },
+  '#enviaments': { tab: 'shipping' },
+  '#envios': { tab: 'shipping' },
+  '#shipping': { tab: 'shipping' },
+  '#devolucions': { tab: 'returns' },
+  '#devoluciones': { tab: 'returns' },
+  '#returns': { tab: 'returns' },
+  '#condicions-venda': { tab: 'terms' },
+  '#condiciones-venta': { tab: 'terms' },
+  '#terms': { tab: 'terms' },
+  '#privacitat-cookies': { tab: 'privacy' },
+  '#privacidad-cookies': { tab: 'privacy' },
+  '#privacy': { tab: 'privacy' },
 };
 
 const TAB_TO_HASH: Record<PageTab, string> = {
@@ -58,6 +72,10 @@ const TAB_TO_HASH: Record<PageTab, string> = {
   tracking: '#seguiment',
   blog: '#blog',
   contact: '#contacte',
+  shipping: '#enviaments',
+  returns: '#devolucions',
+  terms: '#condicions-venda',
+  privacy: '#privacitat-cookies',
 };
 
 export default function App() {
@@ -754,7 +772,11 @@ export default function App() {
             {aboutSubTab === 'story' ? (
               <OurStory currentLang={currentLang} />
             ) : (
-              <InternationalPresence currentLang={currentLang} />
+              <InternationalPresence
+                currentLang={currentLang}
+                onOpenShipping={() => handleTabChange('shipping')}
+                onOpenReturns={() => handleTabChange('returns')}
+              />
             )}
           </div>
         )}
@@ -764,6 +786,8 @@ export default function App() {
             <TrackingSection
               currentLang={currentLang}
               initialTrackingCode={initialTrackingCode}
+              onOpenShipping={() => handleTabChange('shipping')}
+              onOpenReturns={() => handleTabChange('returns')}
             />
           </div>
         )}
@@ -780,6 +804,42 @@ export default function App() {
         {activeTab === 'contact' && (
           <div key="tab-contact" className="animate-fadeIn">
             <ContactSection currentLang={currentLang} />
+          </div>
+        )}
+
+        {activeTab === 'shipping' && (
+          <div key="tab-shipping" className="animate-fadeIn">
+            <ShippingPolicyPage
+              currentLang={currentLang}
+              onNavigate={(tab) => handleTabChange(tab)}
+            />
+          </div>
+        )}
+
+        {activeTab === 'returns' && (
+          <div key="tab-returns" className="animate-fadeIn">
+            <ReturnsPolicyPage
+              currentLang={currentLang}
+              onNavigate={(tab) => handleTabChange(tab)}
+            />
+          </div>
+        )}
+
+        {activeTab === 'terms' && (
+          <div key="tab-terms" className="animate-fadeIn">
+            <TermsSalePage
+              currentLang={currentLang}
+              onNavigate={(tab) => handleTabChange(tab)}
+            />
+          </div>
+        )}
+
+        {activeTab === 'privacy' && (
+          <div key="tab-privacy" className="animate-fadeIn">
+            <PrivacyCookiesPage
+              currentLang={currentLang}
+              onNavigate={(tab) => handleTabChange(tab)}
+            />
           </div>
         )}
       </main>
@@ -868,6 +928,10 @@ export default function App() {
           setInitialTrackingCode(code);
           setIsCheckoutOpen(false);
           handleTabChange('tracking');
+        }}
+        onNavigatePolicy={(tab) => {
+          setIsCheckoutOpen(false);
+          handleTabChange(tab);
         }}
       />
     </div>

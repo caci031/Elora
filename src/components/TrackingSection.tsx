@@ -10,6 +10,8 @@ import {
   RefreshCw,
   ShieldCheck,
   AlertCircle,
+  ArrowRight,
+  RotateCcw,
 } from 'lucide-react';
 import { Language, ShipmentRecord } from '../types';
 import { fetchAllShipments, searchShipmentByCodeOrClient } from '../services/sheetdb';
@@ -17,6 +19,8 @@ import { fetchAllShipments, searchShipmentByCodeOrClient } from '../services/she
 interface TrackingSectionProps {
   currentLang: Language;
   initialTrackingCode?: string;
+  onOpenShipping?: () => void;
+  onOpenReturns?: () => void;
 }
 
 const copyByLang: Record<
@@ -207,6 +211,8 @@ function getTimelineMeta(status: string): TimelineMeta {
 export const TrackingSection: React.FC<TrackingSectionProps> = ({
   currentLang,
   initialTrackingCode,
+  onOpenShipping,
+  onOpenReturns,
 }) => {
   const copy = copyByLang[currentLang];
   const [query, setQuery] = useState<string>(initialTrackingCode || '');
@@ -612,6 +618,60 @@ export const TrackingSection: React.FC<TrackingSectionProps> = ({
             </div>
           </div>
         )}
+
+        {/* International Shipping & 30-Day Returns Quick Links */}
+        <div className="bg-[#FAF8F4] border border-[#E5DDD0] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1 max-w-2xl">
+            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8C7355] block">
+              {currentLang === 'es'
+                ? 'Logística B2C UE / Extra-UE & Garantía'
+                : currentLang === 'en'
+                ? 'EU / Non-EU Logistics & Guarantee'
+                : 'Logística B2C UE / Extra-UE & Garantia'}
+            </span>
+            <p className="text-xs sm:text-sm text-[#5C554B] font-light leading-relaxed">
+              {currentLang === 'es'
+                ? 'Envío asegurado 24–48 h dentro de la UE. Para destinos fuera de la UE, consulta plazos y posibles aranceles aduaneros, así como nuestras condiciones de devolución de 30 días.'
+                : currentLang === 'en'
+                ? 'Insured 24–48h delivery across the EU. For non-EU orders, review transit lead times, potential customs duties, and our 30-day return policy.'
+                : 'Enviament assegurat 24–48 h dins la UE. Per a destinacions fora de la UE, consulta terminis i possibles aranzels duaners, així com la política de devolució de 30 dies.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {onOpenShipping && (
+              <button
+                type="button"
+                onClick={onOpenShipping}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1A1816] hover:bg-[#A8834F] text-[#FAF8F5] text-xs font-medium tracking-[0.15em] uppercase transition-colors cursor-pointer"
+              >
+                <span>
+                  {currentLang === 'es'
+                    ? 'Envíos y Aduanas'
+                    : currentLang === 'en'
+                    ? 'Shipping & Customs'
+                    : 'Enviaments i Duanes'}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+            {onOpenReturns && (
+              <button
+                type="button"
+                onClick={onOpenReturns}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#DED7CB] hover:border-[#A8834F] text-[#1A1816] text-xs font-medium tracking-[0.15em] uppercase transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#A8834F]" />
+                <span>
+                  {currentLang === 'es'
+                    ? 'Devoluciones (30 días)'
+                    : currentLang === 'en'
+                    ? 'Returns (30 Days)'
+                    : 'Devolucions (30 dies)'}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

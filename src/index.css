@@ -64,3 +64,20 @@
 .animate-fadeIn {
   animation: fadeIn 0.28s ease-out forwards;
 }
+
+/* Hide Netlify injected badges, drawers, feedback forms, and overlays */
+netlify-drawer,
+#netlify-drawer,
+[data-netlify-drawer],
+div[class*="netlify-drawer"],
+iframe[src*="netlify"],
+div[class*="feedback"],
+[id*="netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+}
